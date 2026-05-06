@@ -1,0 +1,248 @@
+:root { 
+    /* NEON CYBERPUNK PALETTE */
+    --neon-pink: #ff00ff;   /* AI / Profit / Danger */
+    --neon-blue: #00f2ff;   /* Human / Ethics / Trust */
+    --bg-dark: #050010;     /* Deep Midnight Purple */
+    --panel-bg: #0d0020;    /* Darker Violet */
+    --text-main: #e0e0ff;
+    --error-red: #ff003c;
+}
+
+body { 
+    font-family: 'VT323', monospace; 
+    background-color: var(--bg-dark); 
+    color: var(--text-main); 
+    overflow: hidden; 
+    margin: 0;
+}
+
+h1, h2, h3, .label, button { 
+    font-family: 'Syncopate', sans-serif; 
+    text-transform: uppercase; 
+}
+
+/* UI PANELS: Glassmorphism and Glow */
+.neon-panel { 
+    border: 1px solid rgba(0, 242, 255, 0.3); 
+    background: var(--panel-bg); 
+    position: relative; 
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.1);
+}
+
+/* Background grid for "System" feel */
+.grid-bg { 
+    position: absolute; 
+    inset: 0; 
+    opacity: 0.1; 
+    pointer-events: none; 
+    background-image: linear-gradient(var(--neon-blue) 1px, transparent 1px), 
+                      linear-gradient(90deg, var(--neon-blue) 1px, transparent 1px); 
+    background-size: 50px 50px; 
+}
+
+/* --- FINAL SCREEN CENTERING LOGIC --- */
+.final-screen-active {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 100vh !important;
+    width: 100vw;
+    text-align: center;
+    background: radial-gradient(circle at center, #1a0033 0%, #050010 100%);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+}
+
+/* High-Impact Insight Box */
+.insight-container-final {
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 8px solid var(--neon-pink);
+    padding: 2.5rem;
+    max-width: 900px;
+    margin-top: 2rem;
+    text-align: left; /* Keep text readable inside centered box */
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+}
+
+/* DOSSIER & INSTRUCTIONS */
+.dossier { 
+    background: rgba(255, 0, 255, 0.02); 
+    border: 1px solid rgba(255, 0, 255, 0.2); 
+    padding: 24px; 
+    margin-top: 15px; 
+    transition: all 0.3s ease;
+}
+
+.instruction-text { 
+    color: var(--neon-pink); 
+    font-size: 1.2rem; 
+    letter-spacing: 4px; 
+    text-shadow: 0 0 8px var(--neon-pink);
+    border-left: 3px solid var(--neon-pink);
+    padding-left: 10px;
+    font-weight: bold;
+}
+
+.resume-text { 
+    color: #fff; 
+    font-size: 1.2rem; 
+    text-transform: none; 
+    margin-top: 10px;
+    line-height: 1.4;
+}
+
+/* BUTTONS */
+.action-btn { 
+    position: relative; 
+    padding: 1.5rem 2.5rem; 
+    font-size: 1.1rem; 
+    transition: 0.2s; 
+    min-width: 320px; 
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.action-btn.ai {
+    background: var(--neon-pink);
+    color: white;
+    border: none;
+    clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.4);
+}
+
+.action-btn.ai:hover {
+    background: #fff;
+    color: var(--neon-pink);
+    box-shadow: 0 0 40px var(--neon-pink);
+}
+
+.action-btn.manual {
+    background: transparent;
+    color: var(--neon-blue);
+    border: 2px solid var(--neon-blue);
+}
+
+.action-btn.manual:hover {
+    background: var(--neon-blue);
+    color: black;
+    box-shadow: 0 0 20px var(--neon-blue);
+}
+
+/* PROGRESS & BARS */
+.bar-bg { width: 100%; height: 10px; background: #1a0033; border-radius: 2px; overflow: hidden; }
+.bar-fill { height: 100%; transition: width 0.5s ease; }
+#p-bar { background: var(--neon-pink); box-shadow: 0 0 10px var(--neon-pink); }
+#e-bar { background: var(--neon-blue); box-shadow: 0 0 10px var(--neon-blue); }
+
+/* FEEDBACK MECHANISMS */
+#timer-display {
+    text-shadow: 0 0 10px var(--neon-pink);
+    transition: all 0.3s ease;
+}
+
+.timer-low {
+    font-size: 2.5rem !important;
+    color: var(--error-red) !important;
+    animation: urgent-pulse 0.5s infinite alternate;
+}
+
+@keyframes urgent-pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+.heartbeat-red {
+    animation: screen-throb 0.6s infinite alternate;
+}
+
+@keyframes screen-throb {
+    from { box-shadow: inset 0 0 0px transparent; }
+    to { box-shadow: inset 0 0 100px rgba(255, 0, 60, 0.3); }
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+#choice-container {
+    flex-direction: row !important; 
+    justify-content: space-evenly;
+    padding: 2rem 1rem;
+    gap: 1.5rem;
+}
+
+@media (max-width: 640px) {
+    .instruction-text { font-size: 0.9rem; }
+    h1 { font-size: 1.5rem !important; }
+    .action-btn { font-size: 0.9rem; padding: 1rem; min-width: 45%; }
+}
+
+* {
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    box-sizing: border-box;
+}
+
+.loading-bar { 
+    position: absolute; 
+    bottom: 0; left: 0; height: 100%; 
+    background: rgba(255, 255, 255, 0.2); 
+    width: 0%; 
+    pointer-events: none; 
+}
+
+/* --- FINAL EVALUATION SCREEN OVERHAUL --- */
+
+/* This targets the theatre when the game ends */
+.final-screen-active {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 100vh !important;
+    padding: 40px;
+    background: radial-gradient(circle at center, #0d0020 0%, #050010 100%);
+}
+
+.eval-title {
+    font-size: 5.5rem !important;
+    font-style: italic;
+    font-weight: 900;
+    letter-spacing: -3px;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.eval-stats {
+    font-size: 2rem;
+    font-family: 'VT323', monospace;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* THE INSIGHT BOX: Widened and padded for the large font */
+.insight-container-final {
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 8px solid var(--neon-pink);
+    padding: 50px; /* More breathing room */
+    max-width: 1000px; /* Wider to prevent text squishing */
+    width: 90%;
+    margin: 0 auto;
+    text-align: left;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+}
+
+.insight-header {
+    font-size: 2.2rem !important;
+    color: var(--neon-pink);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.insight-body {
+    font-size: 1.9rem !important; /* Large, readable font */
+    line-height: 1.4;
+    font-family: 'VT323', monospace;
+    color: #e0e0ff;
+}
